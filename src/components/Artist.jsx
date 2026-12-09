@@ -6,11 +6,13 @@ export default function Artist() {
   return (
     <section className="section below" id="artista">
       <div className="split artist">
-        <Reveal>
-          <h2>{artist.name}</h2>
+        <div>
+          <Reveal>
+            <h2>{artist.name}</h2>
+          </Reveal>
           <p className="artist-role">{artist.role}</p>
-        </Reveal>
-        <Reveal>
+        </div>
+        <div>
           <p className="prose-narrow">{artist.bio}</p>
           <p className="artist-styles">{artist.styles}</p>
           <dl className="fact-list">
@@ -29,7 +31,7 @@ export default function Artist() {
               </dd>
             </div>
           </dl>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

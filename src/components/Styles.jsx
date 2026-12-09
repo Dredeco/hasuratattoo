@@ -31,13 +31,14 @@ export default function Styles() {
           alt="Costas com tatuagem japonesa tradicional. Fotografia de referência em domínio público."
           width="960"
           height="833"
-          loading="lazy"
           decoding="async"
         />
       </Reveal>
       <div className="section section-tight">
-        <Reveal className="section-head">
-          <h2>A linguagem é uma coisa. O tema é outra.</h2>
+        <div className="section-head">
+          <Reveal>
+            <h2>A linguagem é uma coisa. O tema é outra.</h2>
+          </Reveal>
           <p className="section-lead">
             Estilo é como a tatuagem é feita: realismo, linha, sombra, cor. Tema é o que ela mostra.
             Os dois entram juntos no pedido, para o desenho caber em você.
@@ -45,11 +46,11 @@ export default function Styles() {
           <p className="photo-note">
             As fotos são referências em domínio público. O desenho do projeto é feito no estúdio.
           </p>
-        </Reveal>
+        </div>
         <ul className="masonry">
           {frames.map((frame, index) => (
             <li key={frame.src}>
-              <Reveal kind="image" delay={[0, 80, 140][index]}>
+              <Reveal kind="image" delay={[0, 60, 120][index]}>
                 <figure className="frame">
                   <img
                     src={frame.src}

@@ -584,6 +584,9 @@ a {
 
 .studio-copy h2 {
   max-width: 10ch;
+}
+
+.studio-copy .reveal-text {
   margin-bottom: 20px;
 }
 
@@ -611,11 +614,6 @@ a {
   margin: 0;
   overflow: clip;
   background: #1c1916;
-}
-
-.frame img,
-.bleed img {
-  transition: transform 500ms var(--ease-out);
 }
 
 .bleed {
@@ -828,6 +826,9 @@ a {
 
 .band h2 {
   color: var(--on-band);
+}
+
+.band .reveal-text {
   margin-bottom: 36px;
 }
 
@@ -1262,79 +1263,33 @@ a {
   animation: settle 900ms var(--ease-out) both;
 }
 
-.js .reveal-text {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 640ms var(--ease-out),
-    transform 640ms var(--ease-out);
-  transition-delay: var(--d, 0ms);
+.reveal-mask {
+  padding-bottom: 0.12em;
 }
 
-.js .reveal-image {
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 700ms var(--ease-out),
-    transform 700ms var(--ease-out);
-  transition-delay: var(--d, 0ms);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal-mask {
+    overflow: clip;
+  }
 
-.js .reveal-image .plate-frame,
-.js .reveal-image .frame,
-.js .reveal-image.bleed {
-  clip-path: inset(8% 0);
-  transition: clip-path 800ms var(--ease-in-out);
-  transition-delay: var(--d, 0ms);
-}
+  .js .reveal-text > .reveal-mask > h2 {
+    transform: translateY(110%);
+  }
 
-.js .reveal-text.is-in,
-.js .reveal-image.is-in {
-  opacity: 1;
-  transform: none;
-}
+  .js .reveal-text.is-in > .reveal-mask > h2 {
+    animation: title-rise 520ms var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
 
-.js .reveal-image.is-in .plate-frame,
-.js .reveal-image.is-in .frame,
-.js .reveal-image.bleed.is-in {
-  clip-path: inset(0);
-}
+  .js .reveal-image .frame,
+  .js .reveal-image.bleed img {
+    clip-path: inset(100% 0 0 0);
+  }
 
-@supports ((animation-timeline: view()) and (animation-range: entry)) {
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes reveal-in {
-      from {
-        opacity: 0;
-        translate: 0 18px;
-      }
-    }
-
-    @keyframes reveal-out {
-      to {
-        opacity: 0;
-        translate: 0 -12px;
-      }
-    }
-
-    .js .reveal-text,
-    .js .reveal-image {
-      opacity: 1;
-      translate: none;
-      transform: none;
-      transition: none;
-      animation:
-        reveal-in auto linear backwards,
-        reveal-out auto linear forwards;
-      animation-timeline: view();
-      animation-range: entry, exit;
-    }
-
-    .js .reveal-image .plate-frame,
-    .js .reveal-image .frame,
-    .js .reveal-image.bleed {
-      clip-path: none;
-      transition: none;
-    }
+  .js .reveal-image.is-in .frame,
+  .js .reveal-image.bleed.is-in img {
+    animation: image-open 800ms var(--ease-in-out) both;
+    animation-delay: var(--d, 0ms);
   }
 }
 
@@ -1385,6 +1340,24 @@ a {
   }
 }
 
+@keyframes title-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes image-open {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover {
     background: var(--accent-hot);
@@ -1399,12 +1372,6 @@ a {
   .site-footer nav a:hover,
   .text-link:hover {
     color: var(--text);
-  }
-
-  .plate:hover .plate-art,
-  .frame:hover img,
-  .bleed:hover img {
-    transform: scale(1.03);
   }
 }
 
@@ -1569,19 +1536,19 @@ a {
     animation: none;
   }
 
-  .js .reveal-text,
-  .js .reveal-image {
-    opacity: 1;
+  .js .reveal-text > .reveal-mask > h2,
+  .js .reveal-image .frame,
+  .js .reveal-image.bleed img,
+  .js .hero-arch img {
+    animation: none;
     transform: none;
     transition: none;
   }
 
-  .js .reveal-image .plate-frame,
   .js .reveal-image .frame,
-  .js .reveal-image.bleed,
+  .js .reveal-image.bleed img,
   .js .hero-arch {
     clip-path: none;
-    transition: none;
   }
 
   .btn,
@@ -1590,9 +1557,7 @@ a {
   }
 
   .btn:active,
-  .plate:hover .plate-art,
-  .frame:hover img,
-  .bleed:hover img {
+  .plate:hover .plate-art {
     transform: none;
   }
 }

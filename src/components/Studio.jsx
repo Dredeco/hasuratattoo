@@ -6,31 +6,31 @@ const ornaments = [Burst, Strike, Eclipse]
 export default function Studio() {
   return (
     <section className="section" id="estudio">
-      <Reveal>
-        <ul className="principles">
-          {studio.principles.map((item, index) => {
-            const Ornament = ornaments[index] || Strike
-            return (
-              <li key={item.title}>
-                <Ornament />
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </li>
-            )
-          })}
-        </ul>
-      </Reveal>
+      <ul className="principles">
+        {studio.principles.map((item, index) => {
+          const Ornament = ornaments[index] || Strike
+          return (
+            <li key={item.title}>
+              <Ornament />
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          )
+        })}
+      </ul>
 
       <div className="split studio-copy">
-        <Reveal>
-          <h2>Um desenho por vez, em Itatiba.</h2>
+        <div>
+          <Reveal>
+            <h2>Um desenho por vez, em Itatiba.</h2>
+          </Reveal>
           <div className="prose">
             {studio.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </Reveal>
-        <Reveal kind="image" className="studio-shot">
+        </div>
+        <Reveal kind="image" delay={60} className="studio-shot">
           <figure className="frame">
             <img
               src="/photos/tiger.jpg"

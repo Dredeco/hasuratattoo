@@ -50,13 +50,15 @@ export default function ProjectForm() {
 
   return (
     <section className="section below" id="projeto">
-      <Reveal className="section-head">
-        <h2>O pedido abre uma conversa, não um horário fechado.</h2>
+      <div className="section-head">
+        <Reveal>
+          <h2>O pedido abre uma conversa, não um horário fechado.</h2>
+        </Reveal>
         <p className="section-lead">
           A agenda do mês é curta. Envie a ideia pelo formulário. O WhatsApp abre com o texto
           pronto, e o estúdio responde se o projeto cabe, o que falta e como o valor se forma.
         </p>
-      </Reveal>
+      </div>
 
       <div className="project-layout">
         <ol className="steps">

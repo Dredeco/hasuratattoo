@@ -1,9 +1,5 @@
 import { useEffect, useRef } from 'react'
 
-const nativeReveal =
-  typeof CSS !== 'undefined' &&
-  CSS.supports('(animation-timeline: view()) and (animation-range: entry)')
-
 export default function Reveal({ kind = 'text', delay = 0, className = '', children }) {
   const ref = useRef(null)
 
@@ -15,7 +11,6 @@ export default function Reveal({ kind = 'text', delay = 0, className = '', child
       node.classList.add('is-in')
       return undefined
     }
-    if (nativeReveal) return undefined
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -34,9 +29,9 @@ export default function Reveal({ kind = 'text', delay = 0, className = '', child
     <div
       ref={ref}
       className={`reveal reveal-${kind}${className ? ` ${className}` : ''}`}
-      style={nativeReveal ? undefined : { '--d': `${delay}ms` }}
+      style={{ '--d': `${delay}ms` }}
     >
-      {children}
+      {kind === 'text' ? <div className="reveal-mask">{children}</div> : children}
     </div>
   )
 }
